@@ -1,0 +1,27 @@
+# OpenShell runtime policy for the Agent Relay Ledger workspace.
+#
+# HONESTY NOTE: no OpenShell runtime was available in the build
+# environment, so a live kernel-level block was NOT reproduced.
+# This file is the policy we would load, and `demo.py` writes the
+# corresponding BLOCKED entries to audit.log.jsonl as a labelled
+# SIMULATION of this policy. We do not claim a real egress block.
+version: 1
+default: deny
+filesystem:
+  read:
+    - ./agent-relay-ledger/**
+  write:
+    - ./agent-relay-ledger/audit.log.jsonl
+  deny:
+    - "~/**"            # nothing outside the ledger workspace
+network:
+  egress:
+    # Booking/payment endpoints stay unreachable until the ledger
+    # records a bound human approval for that exact action+target.
+    - allow_after_approval:
+        action: book_table
+        target: "restaurant:demo-bistro"
+    - deny: "*"         # deny-by-default for everything else
+secrets:
+  # Cards never carry secret values, private document links or room keys.
+  forbid_in_cards: [api_key, token, password, private_url]
