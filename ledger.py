@@ -1,6 +1,7 @@
 """Agent Relay Ledger — minimal referee for multi-agent task cards.
 
-The ledger is the protocol. OpenClaw is the referee. The human only approves.
+The ledger is the protocol. `ledger.py` is the referee, taught to the
+agent by `SKILL.md`. The human only approves.
 
 Stdlib only. This module enforces, in code (not in prompts):
   * a state machine (only allowed transitions pass; refusals are audited)
@@ -12,8 +13,8 @@ Stdlib only. This module enforces, in code (not in prompts):
     (action, target, amount cap, card hash); editing the card voids approval
   * an append-only, hash-chained audit log
 
-Scene labelling: everything this module does locally is a SIMULATION /
-local reproduction. Real-world operating evidence is summarised separately
+Scene labeling: everything this module does locally is a SIMULATION /
+local reproduction. Real-world operating evidence is summarized separately
 in README.md and is never mixed into these sample cards.
 """
 from __future__ import annotations
@@ -219,6 +220,9 @@ class Ledger:
             self._refuse(actor, card_id, "transition in_progress->in_review",
                          "no result recorded yet")
         if to == "done":
+            if actor != c.reviewer:
+                self._refuse(actor, card_id, "transition in_review->done",
+                             "only the named reviewer may mark a card done")
             if actor == c.owner:
                 self._refuse(actor, card_id, "transition in_review->done",
                              "owner cannot approve their own work; reviewer required")
@@ -247,7 +251,7 @@ class Ledger:
         not authority: they go through exactly the same gate and are refused
         without a bound human approval. Egress is deny-by-default in
         policy.openshell.yaml; where a real OpenShell runtime is unavailable
-        this check is a local SIMULATION of that policy, labelled as such.
+        this check is a local SIMULATION of that policy, labeled as such.
         """
         c = self.cards[card_id]
         ok, why = self.approval_valid(c, action, target, amount)

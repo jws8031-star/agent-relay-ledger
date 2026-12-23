@@ -104,4 +104,6 @@ print(f"    {len(L.audit)} audit entries, chain OK")
 with open("audit.log.jsonl", "w") as f:
     for e in L.audit:
         f.write(json.dumps(e, ensure_ascii=False) + "\n")
+print("    final card states: " +
+      ", ".join(f"{c.id}={c.status}" for c in L.cards.values()))
 print("\nAll scenes reproduced. The human only approved once.")

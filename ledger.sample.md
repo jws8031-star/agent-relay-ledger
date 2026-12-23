@@ -1,8 +1,8 @@
 # Sample ledger — 3 cards [SIMULATION]
 
 These cards are fictional and local. They exist so a judge can reproduce
-every refusal scene with `./demo.sh`. Real operating evidence is summarised,
-anonymised, in `README.md` under "Real scenes" and is kept separate.
+every refusal scene with `./demo.sh`. Real operating evidence is summarized,
+anonymized, in `README.md` under "Real scenes" and is kept separate.
 
 ```yaml
 - id: T-101

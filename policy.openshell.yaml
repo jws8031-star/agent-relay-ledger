@@ -3,7 +3,7 @@
 # HONESTY NOTE: no OpenShell runtime was available in the build
 # environment, so a live kernel-level block was NOT reproduced.
 # This file is the policy we would load, and `demo.py` writes the
-# corresponding BLOCKED entries to audit.log.jsonl as a labelled
+# corresponding BLOCKED entries to audit.log.jsonl as a labeled
 # SIMULATION of this policy. We do not claim a real egress block.
 version: 1
 default: deny
